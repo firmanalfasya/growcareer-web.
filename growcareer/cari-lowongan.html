@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cari Lowongan — GrowCareer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#17365D',
+        'match-teal': '#0D9488',
+        'gap-orange': '#EA580C',
+        'light-primary': '#17365D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF1FF',
+        'light-on-primary-container': '#103158',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F7F4',
+        'light-on-secondary-container': '#005049',
+        'light-tertiary': '#A73A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#7F2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F6F8FB',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E8EEF6',
+        'light-surface-container-high': '#DCE5F2',
+        'light-surface-container-highest': '#D1DDEC',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#434E5E',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#17365D',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#ACC8F7',
+        'light-shadow': '#0B1C30',
+        'light-scrim': '#0B1C30',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">GrowCareer</span>
+        <h1 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-light-primary">
+          Cari Lowongan
+        </h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-primary-container hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-light-tertiary border-2 border-light-surface-container-lowest"></span>
+        </button>
+        <button type="button" aria-label="Menu Profil Rizky Pratama" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md">RP</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Search Bar -->
+      <div class="flex flex-col gap-gutter-md">
+        <label class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari posisi atau perusahaan..." class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md pl-10 pr-gutter-md py-gutter-md text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Quick Filters -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <button type="button" class="inline-flex items-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-full font-label text-label-sm whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm">Tanpa Pengalaman</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-sm rounded-full font-label text-label-sm whitespace-nowrap shrink-0 hover:border-light-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm">Lokasi</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-sm rounded-full font-label text-label-sm whitespace-nowrap shrink-0 hover:border-light-primary">
+            <span data-design-text-token="label-sm">Pendidikan SMA/SMK/D3/S1</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-sm rounded-full font-label text-label-sm whitespace-nowrap shrink-0 hover:border-light-primary">
+            <span data-design-text-token="label-sm">Tipe Kerja</span>
+          </button>
+        </div>
+
+        <!-- Result Count -->
+        <div class="flex items-center justify-between">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            Menampilkan <strong class="text-light-on-surface">24 lowongan</strong> di Bandar Lampung &amp; sekitarnya
+          </p>
+        </div>
+      </div>
+
+      <!-- Job Cards List -->
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Job Card 1 -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center font-headline text-title-sm shrink-0">
+                LD
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">IT Support &amp; Admin Jaringan</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PT Lampung Digital Mandiri</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Simpan lowongan IT Support" class="text-light-primary hover:text-light-on-primary-container">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </header>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+              Bandar Lampung
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-0.5 rounded-full">
+              Menerima Tanpa Pengalaman
+            </span>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-surface-variant flex items-center justify-between text-light-on-surface-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">25 Nov 2026</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sumber: Karirhub Kemnaker</span>
+          </footer>
+        </article>
+
+        <!-- Job Card 2 -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-sm shrink-0">
+                SB
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Staff Administrasi Gudang</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CV Sinar Bahari Logistik</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Simpan lowongan Staff Administrasi Gudang" class="text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+            </button>
+          </header>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+              Bandar Lampung
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-0.5 rounded-full">
+              Menerima Tanpa Pengalaman
+            </span>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-surface-variant flex items-center justify-between text-light-on-surface-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">24 Nov 2026</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sumber: Disnaker Lampung</span>
+          </footer>
+        </article>
+
+        <!-- Job Card 3 -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center font-headline text-title-sm shrink-0">
+                TP
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Junior Teknisi Komputer &amp; CCTV</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PT Teluk Putra Solusi</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Simpan lowongan Junior Teknisi" class="text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+            </button>
+          </header>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+              Bandar Lampung
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-primary-container text-light-on-primary-container px-gutter-sm py-0.5 rounded-full">
+              Menerima Tanpa Pengalaman
+            </span>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-surface-variant flex items-center justify-between text-light-on-surface-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">22 Nov 2026</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sumber: Situs Resmi Perusahaan</span>
+          </footer>
+        </article>
+      </div>
+    </main>
+
+    <!-- Shared 5-Item Bottom Navigation Bar -->
+    <nav aria-label="Navigasi Utama" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xs py-gutter-sm grid grid-cols-5">
+      <a href="beranda.html" class="flex flex-col items-center gap-gutter-xs text-light-outline hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="cari-lowongan.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">work</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Lowongan</span>
+      </a>
+      <a href="tes-keterampilan.html" class="flex flex-col items-center gap-gutter-xs text-light-outline hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tes Skill</span>
+      </a>
+      <a href="pelatihan.html" class="flex flex-col items-center gap-gutter-xs text-light-outline hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pelatihan</span>
+      </a>
+      <a href="profil.html" class="flex flex-col items-center gap-gutter-xs text-light-outline hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

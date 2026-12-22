@@ -28,6 +28,7 @@ import {
   YAxis,
 } from 'recharts';
 import { MobileShell } from '@/components/MobileShell';
+import { EmptyState } from '@/components/EmptyState';
 import { useApp } from '@/lib/AppContext';
 import { ASSESSMENT_CATEGORIES } from '@/data/mockData';
 import { calculateProfileCompletion, matchJobToUser } from '@/lib/matching';
@@ -150,7 +151,7 @@ export default function BerandaPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href={activeTestSession ? '/pengerjaan-tes' : '/tes-keterampilan'}
-                className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 px-5 py-2.5 rounded-xl font-label text-sm font-semibold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 px-5 py-2.5 rounded-xl font-label text-sm font-semibold shadow-sm transition-all active:scale-[0.98]"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                 <span>
@@ -159,7 +160,7 @@ export default function BerandaPage() {
               </Link>
               <Link
                 href="/cari-lowongan"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white px-5 py-2.5 rounded-xl font-label text-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white px-5 py-2.5 rounded-xl font-label text-sm transition-all active:scale-[0.98]"
               >
                 <span>Jelajahi Lowongan</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -182,60 +183,67 @@ export default function BerandaPage() {
       {/* 4 Dynamic KPI Summary Cards */}
       <section
         aria-label="Ringkasan Statistik Pengguna"
-        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+        className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
       >
         {/* 1. Total Tes Dikerjakan */}
-        <article className="card-interactive bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-xs text-slate-500">
+        <article className="min-w-0 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-xs text-slate-500 truncate">
               Total Tes Dikerjakan
             </span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <ClipboardCheck className="w-5 h-5" aria-hidden="true" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
-          <div>
-            <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums">
-              {testHistory.length}{' '}
-              <span className="font-body text-sm font-normal text-slate-500">
-                Sesi
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <p className="font-mono text-xl sm:text-2xl font-bold text-slate-900 tabular-nums leading-none">
+                {testHistory.length}{' '}
+                <span className="font-body text-xs sm:text-sm font-normal text-slate-500">
+                  Sesi
+                </span>
+              </p>
+              <span className="inline-flex items-center gap-0.5 font-label text-[10px] sm:text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-2 py-0.5 rounded-full">
+                <TrendingUp className="w-3 h-3" aria-hidden="true" />
+                {testHistory.length > 0 ? 'Aktif' : 'Baru'}
               </span>
-            </p>
-            <p className="font-body text-xs text-slate-500 mt-1">
+            </div>
+            <p className="font-body text-[11px] sm:text-xs text-slate-500">
               {uniqueCompletedCategories} dari {ASSESSMENT_CATEGORIES.length} kategori selesai
             </p>
           </div>
         </article>
 
         {/* 2. Skor / Nilai Terakhir */}
-        <article className="card-interactive bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-xs text-slate-500">
+        <article className="min-w-0 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-xs text-slate-500 truncate">
               Skor Tes Terakhir
             </span>
-            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-              <Award className="w-5 h-5" aria-hidden="true" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+              <Award className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
           {lastTest ? (
-            <div>
-              <div className="flex items-baseline gap-2">
-                <p className="font-mono text-2xl font-bold text-emerald-700 tabular-nums">
+            <div className="flex flex-col gap-1 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <p className="font-mono text-xl sm:text-2xl font-bold text-emerald-700 tabular-nums leading-none">
                   {lastTest.totalScore}
-                  <span className="text-sm font-normal text-slate-400">/100</span>
+                  <span className="text-xs sm:text-sm font-normal text-slate-400">/100</span>
                 </p>
-                <span className="font-label text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 font-label text-[10px] sm:text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <TrendingUp className="w-3 h-3 text-emerald-600" aria-hidden="true" />
                   {lastTest.masteryLevel}
                 </span>
               </div>
-              <p className="font-body text-xs text-slate-500 mt-1 truncate">
+              <p className="font-body text-[11px] sm:text-xs text-slate-500 truncate">
                 {lastTest.categoryTitle}
               </p>
             </div>
           ) : (
-            <div>
-              <p className="font-mono text-2xl font-bold text-slate-400">-</p>
-              <p className="font-body text-xs text-slate-500 mt-1">
+            <div className="flex flex-col gap-1">
+              <p className="font-mono text-xl sm:text-2xl font-bold text-slate-400 leading-none">-</p>
+              <p className="font-body text-[11px] sm:text-xs text-slate-500">
                 Belum ada riwayat tes
               </p>
             </div>
@@ -243,21 +251,21 @@ export default function BerandaPage() {
         </article>
 
         {/* 3. Progres Pengerjaan Tes */}
-        <article className="card-interactive bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-xs text-slate-500">
+        <article className="min-w-0 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-xs text-slate-500 truncate">
               Progres Pengerjaan Tes
             </span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <TrendingUp className="w-5 h-5" aria-hidden="true" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <div className="flex items-baseline justify-between">
-              <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="flex flex-wrap items-baseline justify-between gap-1">
+              <p className="font-mono text-xl sm:text-2xl font-bold text-slate-900 tabular-nums leading-none">
                 {testProgressPct}%
               </p>
-              <span className="font-body text-xs text-slate-500">
+              <span className="font-body text-[11px] sm:text-xs text-slate-500">
                 Profil {completionPct}%
               </span>
             </div>
@@ -277,26 +285,26 @@ export default function BerandaPage() {
         </article>
 
         {/* 4. Rekomendasi Pengembangan Karier */}
-        <article className="card-interactive bg-amber-50/70 border border-amber-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-xs text-amber-900 font-semibold">
+        <article className="min-w-0 bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-xs text-amber-900 font-semibold truncate">
               Rekomendasi Karier
             </span>
-            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
-              <Target className="w-5 h-5" aria-hidden="true" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+              <Target className="w-4 h-4" aria-hidden="true" />
             </div>
           </div>
-          <div>
-            <p className="font-title text-sm font-bold text-slate-900 truncate">
+          <div className="min-w-0">
+            <p className="font-title text-xs sm:text-sm font-bold text-slate-900 leading-snug">
               {careerRecommendation.title}
             </p>
-            <p className="font-body text-xs text-slate-600 mt-0.5 line-clamp-2">
+            <p className="font-body text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed">
               {careerRecommendation.desc}
             </p>
           </div>
           <Link
             href={careerRecommendation.href}
-            className="inline-flex items-center gap-1 font-label text-xs text-emerald-800 hover:underline font-semibold"
+            className="inline-flex items-center gap-1 font-label text-xs text-emerald-800 hover:underline font-semibold pt-0.5 active:scale-[0.98]"
           >
             <span>{careerRecommendation.cta}</span>
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -356,12 +364,27 @@ export default function BerandaPage() {
                     axisLine={{ stroke: '#CBD5E1' }}
                   />
                   <Tooltip
-                    contentStyle={{
-                      borderRadius: '12px',
-                      border: '1px solid #CBD5E1',
-                      fontSize: '12px',
+                    content={({ active, payload }) => {
+                      if (!active || !payload || !payload.length) return null;
+                      const item = payload[0].payload as {
+                        fullCategory: string;
+                        tanggal: string;
+                        skor: number;
+                      };
+                      return (
+                        <div className="rounded-xl border border-slate-200 bg-white/95 backdrop-blur-sm px-3.5 py-2.5 shadow-lg text-xs">
+                          <p className="font-title font-bold text-slate-900">
+                            {item.fullCategory}
+                          </p>
+                          <p className="font-body text-slate-500 mt-0.5">
+                            {item.tanggal}
+                          </p>
+                          <p className="font-mono font-bold text-emerald-700 mt-1">
+                            Skor: {item.skor}/100
+                          </p>
+                        </div>
+                      );
                     }}
-                    formatter={(value: number) => [`${value}/100`, 'Skor']}
                   />
                   <Area
                     type="monotone"
@@ -451,11 +474,13 @@ export default function BerandaPage() {
               ))}
             </div>
           ) : (
-            <div className="flex-1 flex flex-col items-center justify-center text-center p-6 bg-slate-50 rounded-xl border border-dashed border-slate-200 gap-2">
-              <p className="font-body text-sm text-slate-600">
-                Belum ada riwayat pengerjaan tes.
-              </p>
-            </div>
+            <EmptyState
+              icon={ClipboardCheck}
+              title="Belum ada riwayat tes"
+              description="Selesaikan tes keterampilan pertama Anda untuk melihat riwayat dan perkembangan skor."
+              ctaLabel="Mulai Tes Skill"
+              ctaHref="/tes-keterampilan"
+            />
           )}
         </section>
       </div>

@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
           <section className="lg:col-span-6 bg-light-primary text-light-on-primary rounded-xl p-gutter-xl md:p-section flex flex-col justify-between gap-gutter-xl">
             <div className="flex flex-col gap-gutter-lg">
               <div className="flex items-center gap-gutter-md">
-                <BrandLogo href="/" size="lg" inverted subtitle="Akses Terbatas • Tim Kurasi & Moderasi" />
+                <BrandLogo href="/" size="lg" inverted subtitle="Career & LMS Platform" />
               </div>
               <div className="flex items-center gap-2 text-amber-300 font-label text-xs">
                 <Shield className="w-4 h-4" aria-hidden="true" />

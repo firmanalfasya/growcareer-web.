@@ -4,6 +4,8 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
+  Award,
+  Briefcase,
   ChevronRight,
   LogOut,
   MapPin,
@@ -12,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { MobileShell } from '@/components/MobileShell';
+import { EmptyState } from '@/components/EmptyState';
 import { useApp } from '@/lib/AppContext';
 import { calculateProfileCompletion } from '@/lib/matching';
 import { EducationLevel, SkillMasteryLevel } from '@/types';
@@ -221,19 +224,34 @@ export default function ProfilPage() {
             </dl>
           </section>
 
-          <div>
+          {/* Zona Berbahaya (Danger Zone) */}
+          <section
+            aria-labelledby="danger-zone-title"
+            className="bg-rose-50/50 border border-rose-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="flex flex-col gap-1">
+              <h3
+                id="danger-zone-title"
+                className="font-title text-sm font-bold text-rose-900"
+              >
+                Zona Berbahaya
+              </h3>
+              <p className="font-body text-xs text-rose-700/90 leading-relaxed">
+                Tindakan ini permanen dan akan menghapus seluruh riwayat tes serta profil Anda.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => {
                 setDeleteConfirmText('');
                 setDeleteModalOpen(true);
               }}
-              className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-error-container text-light-on-error-container px-gutter-lg py-gutter-md rounded-md font-label text-label-lg hover:bg-light-error hover:text-light-on-error transition-colors"
+              className="shrink-0 self-start sm:self-center inline-flex items-center justify-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl font-label text-xs font-semibold shadow-xs transition-all active:scale-[0.98]"
             >
-              <Trash2 className="w-4 h-4" aria-hidden="true" />
+              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Hapus Akun</span>
             </button>
-          </div>
+          </section>
         </div>
 
         {/* Right 7 Columns: Skills + Test History + Saved Jobs */}
@@ -292,10 +310,13 @@ export default function ProfilPage() {
               </Link>
             </div>
             {testHistory.length === 0 ? (
-              <p className="font-body text-body-sm text-light-outline">
-                Belum ada riwayat tes. Ikuti asesmen keterampilan untuk memetakan
-                kompetensimu.
-              </p>
+              <EmptyState
+                icon={Award}
+                title="Belum ada riwayat tes"
+                description="Ikuti asesmen keterampilan untuk memetakan kompetensi dan melihat perkembangan skor Anda."
+                ctaLabel="Mulai Tes Skill"
+                ctaHref="/tes-keterampilan"
+              />
             ) : (
               <ul className="divide-y divide-light-surface-variant">
                 {testHistory.map((item) => (
@@ -333,20 +354,23 @@ export default function ProfilPage() {
             </div>
 
             {savedJobs.length === 0 ? (
-              <p className="font-body text-body-sm text-light-outline">
-                Belum ada lowongan tersimpan. Tekan ikon bookmark di daftar lowongan
-                untuk menyimpannya di sini.
-              </p>
+              <EmptyState
+                icon={Briefcase}
+                title="Belum ada lowongan tersimpan"
+                description="Simpan lowongan yang menarik di daftar lowongan agar mudah dipantau dan dilamar kembali."
+                ctaLabel="Cari Lowongan"
+                ctaHref="/cari-lowongan"
+              />
             ) : (
-              <ul className="divide-y divide-light-surface-variant">
+              <ul className="flex flex-col gap-2.5">
                 {savedJobs.map((job) => (
                   <li
                     key={job.id}
-                    className="py-gutter-sm flex items-center justify-between gap-gutter-sm"
+                    className="rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 flex items-center justify-between gap-gutter-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-emerald-300"
                   >
                     <Link
                       href={`/detail-lowongan/${job.id}`}
-                      className="flex-1 min-w-0 hover:text-light-primary"
+                      className="flex-1 min-w-0 hover:text-emerald-700"
                     >
                       <p className="font-title text-title-sm text-light-on-surface truncate">
                         {job.title}
@@ -360,14 +384,14 @@ export default function ProfilPage() {
                         type="button"
                         onClick={() => toggleSaveJob(job.id)}
                         aria-label={`Hapus ${job.title} dari simpanan`}
-                        className="p-1.5 rounded-md text-light-outline hover:text-light-error"
+                        className="p-1.5 rounded-md text-light-outline hover:text-rose-600 transition-colors active:scale-[0.98]"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                       <Link
                         href={`/detail-lowongan/${job.id}`}
                         aria-label={`Buka detail ${job.title}`}
-                        className="p-1 text-light-primary"
+                        className="p-1 text-emerald-700"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </Link>

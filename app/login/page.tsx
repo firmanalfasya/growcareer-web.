@@ -101,7 +101,7 @@ export default function LoginPage() {
 
             <div className="relative z-10 flex flex-col gap-gutter-lg">
               <div className="flex items-center gap-gutter-md">
-                <BrandLogo href="/" size="lg" inverted subtitle="Platform Pendidikan & Kesiapan Karier" />
+                <BrandLogo href="/" size="lg" inverted subtitle="Career & LMS Platform" />
               </div>
 
               <div className="rounded-xl overflow-hidden border border-white/20 shadow-lg">

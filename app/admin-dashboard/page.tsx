@@ -306,7 +306,7 @@ export default function AdminDashboardPage() {
       >
         <div className="flex flex-col gap-gutter-xl">
           <div className="flex items-center justify-between px-gutter-sm">
-            <BrandLogo href="/" size="sm" inverted subtitle="Admin Internal" />
+            <BrandLogo href="/" size="sm" inverted subtitle="Career & LMS Platform" />
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}

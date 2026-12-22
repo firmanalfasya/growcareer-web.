@@ -83,7 +83,7 @@ export default function RegistrasiPage() {
             href="/"
             className="inline-flex items-center"
           >
-            <BrandLogo href="" size="sm" />
+            <BrandLogo href="" size="sm" subtitle="Career & LMS Platform" />
           </Link>
         </div>
       </header>
